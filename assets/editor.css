@@ -1,0 +1,235 @@
+/* ===== Editor additions (sobre o base.css do seu index) ===== */
+.sheet{
+  padding: 0 0 80px;
+}
+.sheetTop{
+  border-radius: 22px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(0,0,0,.18);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow);
+  padding: 16px;
+}
+.sheetTitle{
+  display:flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.lead.small{ font-size: .95rem; }
+
+.classBar{
+  margin-top: 12px;
+  display:grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+}
+@media (max-width: 860px){
+  .classBar{ grid-template-columns: 1fr; }
+}
+
+.tabs{
+  margin-top: 14px;
+  display:flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tab{
+  border: 1px solid rgba(255,255,255,.16);
+  background: rgba(255,255,255,.06);
+  color: rgba(255,255,255,.86);
+  padding: 10px 12px;
+  border-radius: 999px;
+  cursor:pointer;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  font-size: .85rem;
+  transition: transform .15s ease, background .2s ease, border-color .2s ease;
+}
+.tab:hover{ transform: translateY(-1px); background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.22); }
+.tab.is-active{ background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.24); }
+
+.panelWrap{ margin-top: 14px; }
+.panel{
+  display:none;
+  border-radius: 22px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(0,0,0,.16);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 20px 60px rgba(0,0,0,.20);
+  padding: 16px;
+}
+.panel.is-active{ display:block; }
+
+.panelTitle{
+  margin: 0 0 12px;
+  font-size: 1.35rem;
+  letter-spacing: .01em;
+  -webkit-text-stroke: .6px rgba(0,0,0,.55);
+  text-shadow: 0 2px 16px rgba(0,0,0,.40);
+}
+
+.field{ display:flex; flex-direction: column; gap: 8px; }
+.field > span{ font-weight: 800; letter-spacing: .04em; text-transform: uppercase; font-size: .82rem; color: rgba(255,255,255,.78); }
+.field small{ color: rgba(255,255,255,.65); line-height: 1.4; }
+.field.readonly .control{ opacity: .92; }
+
+.control{
+  width: 100%;
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  color: rgba(255,255,255,.92);
+  padding: 12px 12px;
+  outline: none;
+  font-family: "Cinzel", system-ui, sans-serif;
+  transition: border-color .2s ease, background .2s ease;
+}
+.control:focus{ border-color: rgba(255,80,80,.38); background: rgba(255,255,255,.08); }
+.control.ta{ resize: vertical; line-height: 1.65; }
+.control.small{ max-width: 110px; }
+
+.grid2{ display:grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.grid3{ display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+.grid4{ display:grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 12px; }
+@media (max-width: 860px){ .grid2,.grid3,.grid4{ grid-template-columns: 1fr; } }
+
+.divider{ height: 1px; background: rgba(255,255,255,.10); margin: 14px 0; }
+
+.attrs{ display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+@media (max-width: 980px){ .attrs{ grid-template-columns: 1fr; } }
+.attrGroup{
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.04);
+  padding: 12px;
+}
+.attrHead{
+  font-weight: 900;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.92);
+  margin-bottom: 10px;
+}
+.attrRow{
+  display:grid;
+  grid-template-columns: 1fr 110px 1fr;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.attrRow:last-child{ margin-bottom: 0; }
+.attrName{ color: rgba(255,255,255,.84); font-weight: 700; }
+
+.artifactTools{ display:flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.list{ display:flex; flex-direction: column; gap: 12px; }
+.card2{
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.04);
+  padding: 12px;
+}
+.cardHead{ display:flex; gap: 12px; justify-content: space-between; align-items:flex-start; flex-wrap: wrap; }
+.cardTitle2{ font-weight: 900; letter-spacing: .06em; text-transform: uppercase; }
+
+.tagPills{ display:flex; flex-wrap: wrap; gap: 8px; }
+.pill{
+  display:flex; align-items:center; gap: 8px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(0,0,0,.12);
+  cursor: pointer;
+  user-select: none;
+}
+.pill input{ accent-color: rgba(255,80,80,.85); }
+.pill span{ font-weight: 800; font-size: .78rem; letter-spacing: .06em; color: rgba(255,255,255,.86); }
+
+.trainingCard{
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.04);
+  padding: 14px;
+  display:grid;
+  grid-template-columns: 260px 1fr;
+  gap: 14px;
+}
+@media (max-width: 860px){ .trainingCard{ grid-template-columns: 1fr; } }
+.trainingBig{
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(0,0,0,.12);
+  padding: 12px;
+}
+.trainingLabel{ color: rgba(255,255,255,.72); font-weight: 800; letter-spacing: .06em; text-transform: uppercase; font-size: .82rem; }
+.trainingValue{
+  margin-top: 6px;
+  font-family: "Cinzel Decorative","Cinzel",system-ui,sans-serif;
+  font-weight: 900;
+  font-size: 1.35rem;
+}
+.trainingRules ul{ margin: 10px 0 0; padding-left: 18px; }
+.muted{ color: rgba(255,255,255,.70); }
+
+.only-training{ display:none; }
+
+.hintRow{
+  margin-top: 14px;
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+@media (max-width: 860px){ .hintRow{ grid-template-columns: 1fr; } }
+
+.hint{
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(0,0,0,.18);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 20px 60px rgba(0,0,0,.22);
+  padding: 12px 14px;
+  color: rgba(255,255,255,.84);
+  line-height: 1.6;
+}
+.hint code{
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: .92em;
+  color: rgba(255,255,255,.88);
+}
+
+/* Pequeno ajuste: no base.css você bloqueia seleção global.
+   Aqui liberamos seleção em inputs/textarea. */
+input, textarea, select { user-select: text; -webkit-user-select: text; }
+
+/* botão topo (mantém a vibe do seu site) */
+.toTop{
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 60;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.18);
+  background: rgba(0,0,0,.24);
+  backdrop-filter: blur(14px);
+  color: rgba(255,255,255,.95);
+  box-shadow: 0 18px 55px rgba(0,0,0,.45);
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease, background .2s ease;
+}
+.toTop:hover{ background: rgba(255,255,255,.10); }
+.toTop.is-visible{ opacity: 1; transform: translateY(0); pointer-events: auto; }
+.toTop svg{ width: 20px; height: 20px; fill: currentColor; }
+
+
+/* Melhor legibilidade no dropdown nativo */
+select.control{ color: rgba(255,255,255,.94); }
+select.control option{ color: #111; background: #f2f2f2; }

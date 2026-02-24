@@ -1,0 +1,69 @@
+<!doctype html>
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DVA — Fichas</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/gallery.css">
+  <script defer src="assets/gallery.js"></script>
+</head>
+
+<body>
+  <div class="bgStack" aria-hidden="true">
+    <div class="bgVideo">
+      <video autoplay muted loop playsinline preload="metadata">
+        <source src="video.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <div class="bgSolid"></div>
+    <div class="vignette"></div>
+    <div class="gridLayer" id="gridLayer"></div>
+    <div class="sigilsLayer" id="sigilsLayer"></div>
+    <div class="fog" id="fogLayer"></div>
+    <canvas id="particles"></canvas>
+    <div class="grain"></div>
+  </div>
+
+  <div class="navWrap">
+    <nav class="nav" aria-label="Navegação principal">
+      <a class="is-active" href="index.html">Fichas</a>
+      <a href="editor.html">Editor</a>
+    </nav>
+  </div>
+
+  <main class="container">
+    <header class="hero">
+      <div class="heroInner reveal">
+        <p class="kicker">Demon vs Angel</p>
+        <h1>Fichas Públicas</h1>
+        
+        <div class="actions">
+          <a class="btn primary" href="editor.html">Abrir editor</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="panel reveal">
+      <div class="panelHead">
+        <h2 class="sectionTitle">Galeria</h2>
+        <div class="searchWrap">
+          <input id="search" class="control" placeholder="Buscar personagem..." />
+        </div>
+      </div>
+
+      <div id="grid" class="cards"></div>
+
+      <div class="empty" id="empty" hidden>
+        Nenhuma ficha encontrada.
+      </div>
+    </section>
+  </main>
+</body>
+</html>

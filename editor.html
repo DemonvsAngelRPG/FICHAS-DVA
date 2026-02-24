@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DVA — Editor de Fichas</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/editor.css">
+
+  <script defer src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script defer src="assets/editor.js"></script>
+</head>
+
+<body>
+  <div class="bgStack" aria-hidden="true">
+    <div class="bgVideo">
+      <!-- Você vai escolher o vídeo depois. Por enquanto, pode deixar este arquivo (ou comentar o <video>). -->
+      <video autoplay muted loop playsinline preload="metadata">
+        <source src="video.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <div class="bgSolid"></div>
+    <div class="vignette"></div>
+    <div class="gridLayer" id="gridLayer"></div>
+    <div class="sigilsLayer" id="sigilsLayer"></div>
+    <div class="fog" id="fogLayer"></div>
+    <canvas id="particles"></canvas>
+    <div class="grain"></div>
+  </div>
+
+  <div class="navWrap">
+    <nav class="nav" aria-label="Navegação principal">
+      <a href="index.html">Fichas</a>
+      <a class="is-active" href="editor.html">Editor</a>
+    </nav>
+  </div>
+
+  <main class="container" id="top">
+    <header class="hero">
+      <div class="heroInner reveal">
+        <p class="kicker">Demon vs Angel</p>
+        <h1>Editor de Fichas</h1>
+        <div class="actions">
+          <button class="btn" type="button" id="btnLoad">Load Ficha (.json)</button>
+          <button class="btn" type="button" id="btnSaveJson">Salvar Ficha (.json)</button>
+          <button class="btn primary" type="button" id="btnExportZip">Exportar Ficha (ZIP)</button>
+          <button class="btn" type="button" id="btnClear" style="background: rgba(0,0,0,.30);">Limpar tudo</button>
+        </div>
+
+        
+
+        <input id="fileInput" type="file" accept="application/json" hidden />
+      </div>
+    </header>
+
+    <section class="sheet">
+      <div class="sheetTop reveal">
+        <div class="sheetTitle">
+          <div>
+            <h2 class="sectionTitle">Ficha</h2>
+            </div>
+        </div>
+
+        <div class="classBar">
+          <label class="field">
+            <span>Classe</span>
+            <select id="classe" class="control">
+              <option value="">Selecione...</option>
+              <option value="artefato">Humano com Artefato</option>
+              <option value="desperto">Humano Desperto</option>
+              <option value="treinamento">Humano com Treinamento Extremo</option>
+              <option value="sobrenatural">Sobrenatural</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Multiclasse</span>
+            <select id="multiclasse" class="control">
+              <option value="nao">Não</option>
+              <option value="treinamento+artefato">Treinamento Extremo + Artefato</option>
+              <option value="treinamento+desperto">Treinamento Extremo + Desperto</option>
+              <option value="artefato+desperto">Artefato + Desperto</option>
+            </select>
+          </label>
+
+          <label class="field only-training" id="trainingPathWrap">
+            <span>Caminho do Treinamento</span>
+            <select id="trainingPath" class="control">
+              <option value="">Selecione...</option>
+              <option value="corpo">Corpo</option>
+              <option value="mente">Mente</option>
+              <option value="espirito">Espírito</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="tabs" id="tabs"></div>
+      </div>
+
+      <div class="panelWrap reveal">
+        <!-- BÁSICO -->
+        <section class="panel" data-panel="basico">
+          <h3 class="panelTitle">Dados Básicos</h3>
+
+          <div class="grid2">
+            <label class="field">
+              <span>Nome do Personagem</span>
+              <input class="control" id="nomePersonagem" placeholder="Ex.: Kael Silva" />
+            </label>
+            <label class="field">
+              <span>Nome do Jogador</span>
+              <input class="control" id="nomeJogador" placeholder="Ex.: Pedro" />
+            </label>
+            <label class="field">
+              <span>Idade</span>
+              <input class="control" id="idade" type="number" min="0" step="1" placeholder="Ex.: 22" />
+            </label>
+            <label class="field">
+              <span id="esLabel">Exposição ao Sobrenatural</span>
+              <select class="control" id="es">
+                <option value="0">0</option><option value="1">1</option><option value="2">2</option>
+                <option value="3">3</option><option value="4">4</option><option value="5">5</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="grid3">
+            <label class="field">
+              <span>Nível</span>
+              <input class="control" id="nivel" type="number" min="0" step="1" placeholder="0" />
+            </label>
+            <label class="field">
+              <span>Energia por Ação</span>
+              <input class="control" id="energiaPorAcao" placeholder="Ex.: 1d10" />
+            </label>
+            </div>
+
+          <div class="grid4">
+            <label class="field">
+              <span>PV Total</span>
+              <input class="control" id="pvTotal" type="number" min="0" step="1" />
+            </label>
+            <label class="field">
+              <span>PV Atual</span>
+              <input class="control" id="pvAtual" type="number" min="0" step="1" />
+            </label>
+            <label class="field">
+              <span>Energia Total</span>
+              <input class="control" id="enTotal" type="number" min="0" step="1" />
+            </label>
+            <label class="field">
+              <span>Energia Atual</span>
+              <input class="control" id="enAtual" type="number" min="0" step="1" />
+            </label>
+          </div>
+        </section>
+
+        <!-- PERSONALIDADE -->
+        <section class="panel" data-panel="personalidade">
+          <h3 class="panelTitle">Personalidade</h3>
+          <div class="grid2">
+            <label class="field">
+              <span>Traços de Personalidade</span>
+              <textarea class="control ta" id="tracos" rows="6" placeholder="..."></textarea>
+            </label>
+            <label class="field">
+              <span>Ideais</span>
+              <textarea class="control ta" id="ideais" rows="6" placeholder="..."></textarea>
+            </label>
+            <label class="field">
+              <span>Ligações</span>
+              <textarea class="control ta" id="ligacoes" rows="6" placeholder="..."></textarea>
+            </label>
+            <label class="field">
+              <span>Defeitos</span>
+              <textarea class="control ta" id="defeitos" rows="6" placeholder="..."></textarea>
+            </label>
+          </div>
+        </section>
+
+        <!-- ATRIBUTOS -->
+        <section class="panel" data-panel="atributos">
+          <h3 class="panelTitle">Atributos</h3>
+          <div class="attrs">
+            <div class="attrGroup">
+              <div class="attrHead">Corpo</div>
+              <div class="attrRow">
+                <div class="attrName">Ataque</div>
+                <input class="control small" id="ataqueVal" type="number" step="1" />
+                <input class="control" id="ataqueEsp" placeholder="Especialização" />
+              </div>
+              <div class="attrRow">
+                <div class="attrName">Defesa</div>
+                <input class="control small" id="defesaVal" type="number" step="1" />
+                <input class="control" id="defesaEsp" placeholder="Especialização" />
+              </div>
+              <div class="attrRow">
+                <div class="attrName">Velocidade</div>
+                <input class="control small" id="velocidadeVal" type="number" step="1" />
+                <input class="control" id="velocidadeEsp" placeholder="Especialização" />
+              </div>
+            </div>
+
+            <div class="attrGroup">
+              <div class="attrHead">Mente</div>
+              <div class="attrRow">
+                <div class="attrName">Percepção</div>
+                <input class="control small" id="percepcaoVal" type="number" step="1" />
+                <input class="control" id="percepcaoEsp" placeholder="Especialização" />
+              </div>
+              <div class="attrRow">
+                <div class="attrName">Precisão</div>
+                <input class="control small" id="precisaoVal" type="number" step="1" />
+                <input class="control" id="precisaoEsp" placeholder="Especialização" />
+              </div>
+              <div class="attrRow">
+                <div class="attrName">Foco</div>
+                <input class="control small" id="focoVal" type="number" step="1" />
+                <input class="control" id="focoEsp" placeholder="Especialização" />
+              </div>
+            </div>
+
+            <div class="attrGroup">
+              <div class="attrHead">Espírito</div>
+              <div class="attrRow">
+                <div class="attrName">Potência Espiritual</div>
+                <input class="control small" id="potenciaVal" type="number" step="1" />
+                <input class="control" id="potenciaEsp" placeholder="Especialização" />
+              </div>
+              <div class="attrRow">
+                <div class="attrName">Resistência Espiritual</div>
+                <input class="control small" id="resistenciaVal" type="number" step="1" />
+                <input class="control" id="resistenciaEsp" placeholder="Especialização" />
+              </div>
+              <div class="attrRow">
+                <div class="attrName">Energia</div>
+                <input class="control small" id="energiaVal" type="number" step="1" />
+                <input class="control" id="energiaEsp" placeholder="Especialização" />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ARTEFATOS -->
+        <section class="panel" data-panel="artefatos">
+          <h3 class="panelTitle">Artefatos</h3>
+<div class="artifactTools">
+            <button class="btn mini" type="button" id="addArtefato">+ Adicionar Artefato</button>
+            <button class="btn mini" type="button" id="removeArtefato">− Remover último</button>
+          </div>
+
+          <div id="artefatosList" class="list"></div>
+
+          <template id="artefatoTpl">
+            <article class="card2">
+              <div class="cardHead">
+                <div class="cardTitle2">Artefato <span class="idx"></span></div>
+                <div class="tagPills">
+                  <label class="pill"><input type="checkbox" value="DANO"> <span>DANO</span></label>
+                  <label class="pill"><input type="checkbox" value="DEFESA"> <span>DEFESA</span></label>
+                  <label class="pill"><input type="checkbox" value="CONTROLE"> <span>CONTROLE</span></label>
+                  <label class="pill"><input type="checkbox" value="SUPORTE"> <span>SUPORTE</span></label>
+                  <label class="pill"><input type="checkbox" value="MOBILIDADE"> <span>MOBILIDADE</span></label>
+                  <label class="pill"><input type="checkbox" value="ANTI-SOBRENATURAL"> <span>ANTI-SOBRENATURAL</span></label>
+                </div>
+              </div>
+              <div class="grid4">
+                <label class="field">
+                  <span>Nome</span>
+                  <input class="control artNome" placeholder="..." />
+                </label>
+                <label class="field">
+                  <span>Pontos de Artefatos</span>
+                  <input class="control artPA" type="number" min="0" step="1" />
+                </label>
+                <label class="field">
+                  <span>Slots</span>
+                  <input class="control artSlots" type="number" min="0" step="1" />
+                </label>
+                <div class="field readonly">
+                  <span>Tags selecionadas</span>
+                  <input class="control artTagsRO" readonly placeholder="..." />
+                </div>
+              </div>
+
+              <label class="field">
+                <span>Habilidades</span>
+                <textarea class="control ta artHab" rows="5" placeholder="..."></textarea>
+              </label>
+            </article>
+          </template>
+        </section>
+
+        <!-- DESPERTAR -->
+        <section class="panel" data-panel="despertar">
+          <h3 class="panelTitle">Despertar</h3>
+<div class="grid3">
+            <div class="field readonly">
+              <span>Nível do Medidor de Domínio</span>
+              <input class="control" id="mdNivel2" readonly value="0" />
+              <small></small>
+            </div>
+            <label class="field">
+              <span>Energia de Domínio Total</span>
+              <input class="control" id="edTotal" type="number" min="0" step="1" />
+            </label>
+            <label class="field">
+              <span>Energia de Domínio Atual</span>
+              <input class="control" id="edAtual" type="number" min="0" step="1" />
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Forma da Mediação</span>
+            <textarea class="control ta" id="formaMediacao" rows="5" placeholder="..."></textarea>
+          </label>
+
+          <label class="field">
+            <span>Fonte Sobrenatural</span>
+            <textarea class="control ta" id="fonteSobrenatural" rows="5" placeholder="..."></textarea>
+          </label>
+        </section>
+
+        <!-- TREINAMENTO -->
+        <section class="panel" data-panel="treinamento">
+          <h3 class="panelTitle">Treinamento Extremo</h3>
+<div class="trainingCard">
+            <div class="trainingBig">
+              <div class="trainingLabel">Caminho selecionado</div>
+              <div class="trainingValue" id="trainingPathRO">—</div>
+            </div>
+
+            <div class="trainingRules">
+              <p><strong>Benefícios:</strong></p>
+              <ul>
+                <li>Limiar de críticos reduzido para <strong>18</strong>.</li>
+                <li>Em testes relacionados ao treinamento, role <strong>duas vezes</strong> e escolha o maior resultado.</li>
+              </ul>
+              <p class="muted"></p>
+            </div>
+          </div>
+        </section>
+
+
+        <!-- ARQUÉTIPO -->
+        <section class="panel" data-panel="arquetipo">
+          <h3 class="panelTitle">Arquétipo</h3>
+
+          <label class="field">
+            <span>Arquétipo</span>
+            <input class="control" id="arqNome" placeholder="Ex.: Vampiro Ancestral" />
+          </label>
+
+          <label class="field">
+            <span>Habilidades e Fraquezas</span>
+            <textarea class="control ta" id="arqHabFraq" rows="7" placeholder="..."></textarea>
+          </label>
+
+          <label class="field">
+            <span>Assinatura Existencial</span>
+            <textarea class="control ta" id="arqAssinatura" rows="7" placeholder="..."></textarea>
+          </label>
+
+          <div class="divider"></div>
+
+          <h4 class="panelTitle" style="font-size:1.05rem;margin-top:0;">Habilidades Principais</h4>
+          <div class="grid2">
+            <label class="field">
+              <span>Habilidade 1</span>
+              <input class="control" id="hp1Nome" placeholder="..." />
+            </label>
+            <label class="field">
+              <span>Dado</span>
+              <input class="control" id="hp1Dado" placeholder="Ex.: 1d8" />
+            </label>
+            <label class="field">
+              <span>Habilidade 2</span>
+              <input class="control" id="hp2Nome" placeholder="..." />
+            </label>
+            <label class="field">
+              <span>Dado</span>
+              <input class="control" id="hp2Dado" placeholder="Ex.: 1d10" />
+            </label>
+          </div>
+
+          <div class="divider"></div>
+
+          <h4 class="panelTitle" style="font-size:1.05rem;margin-top:0;">Fraquezas Principais</h4>
+          <div class="grid2">
+            <label class="field">
+              <span>Fraqueza 1</span>
+              <input class="control" id="fp1Nome" placeholder="..." />
+            </label>
+            <label class="field">
+              <span>Dado</span>
+              <input class="control" id="fp1Dado" placeholder="Ex.: 1d6" />
+            </label>
+            <label class="field">
+              <span>Fraqueza 2</span>
+              <input class="control" id="fp2Nome" placeholder="..." />
+            </label>
+            <label class="field">
+              <span>Dado</span>
+              <input class="control" id="fp2Dado" placeholder="Ex.: 1d12" />
+            </label>
+          </div>
+        </section>
+
+
+        <!-- LORE -->
+        <section class="panel" data-panel="lore">
+          <h3 class="panelTitle">Lore</h3>
+          <label class="field">
+            
+            <textarea class="control ta" id="lore" rows="10" placeholder="..."></textarea>
+          </label>
+        </section>
+
+        <!-- NOTAS -->
+        <section class="panel" data-panel="notas">
+          <h3 class="panelTitle">Anotações adicionais</h3>
+          <label class="field">
+            <span>Anotações</span>
+            <textarea class="control ta" id="anotacoes" rows="10" placeholder="..."></textarea>
+          </label>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <button class="toTop" id="toTop" title="Voltar ao topo" aria-label="Voltar ao topo">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l7 7-1.4 1.4L13 8.8V20h-2V8.8L6.4 13.4 5 12z"/></svg>
+  </button>
+</body>
+</html>

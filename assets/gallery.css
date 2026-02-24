@@ -1,0 +1,57 @@
+.panel{
+  border-radius: 22px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(0,0,0,.18);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow);
+  padding: 16px;
+  margin-bottom: 70px;
+}
+.panelHead{
+  display:flex;
+  justify-content: space-between;
+  align-items:center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.searchWrap{
+  min-width: 240px;
+  flex: 1;
+  display:flex;
+  justify-content:flex-end;
+}
+.control{
+  width: min(420px, 100%);
+  border-radius: 16px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  color: rgba(255,255,255,.92);
+  padding: 12px 12px;
+  outline: none;
+  font-family: "Cinzel", system-ui, sans-serif;
+}
+.cards{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+@media (max-width: 980px){ .cards{ grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 720px){ .cards{ grid-template-columns: 1fr; } }
+
+.card{
+  border-radius: 18px;
+  border: 1px solid rgba(255,255,255,.10);
+  background: rgba(255,255,255,.04);
+  padding: 14px;
+  display:flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 160px;
+}
+.cardTitle{ font-weight: 900; letter-spacing:.06em; text-transform: uppercase; }
+.cardMeta{ color: rgba(255,255,255,.78); line-height: 1.55; }
+.cardMeta strong{ color: rgba(255,255,255,.92); }
+.cardActions{ margin-top: auto; display:flex; gap: 10px; flex-wrap: wrap; }
+.openLink{ width: 100%; }
+.empty{ color: rgba(255,255,255,.80); line-height: 1.7; padding: 12px 2px; }
